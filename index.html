@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omar Web</title>
+    <link rel="icon" href="download (1).jpg">
+    <style>
+        body {
+            text-align: center;
+            background-image: url("1764695708333.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: Tahoma, sans-serif;
+            color: #ff0000;
+            margin: 0;
+        }
+        h1, h2 { margin: 5px 0; }
+        form {
+            background: rgba(255,255,255,0.85);
+            display: inline-block;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="submit"] {
+            width: 200px;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+        input[type="submit"] {
+            cursor: pointer;
+            background-color: #0d2299;
+            color: white;
+            font-weight: bold;
+            border: none;
+        }
+        input[type="submit"]:hover {
+            background-color: #3333ff;
+        }
+        a img {
+            width: 150px;
+            height: 150px;
+            margin: 10px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        a img:hover { transform: scale(1.15); }
+        .product {
+            display: inline-block;
+            margin: 15px;
+            background: rgba(255,255,255,0.85);
+            padding: 10px;
+            border-radius: 10px;
+            width: 200px;
+        }
+        .product h2, .product del, .product sub {
+            color: #c40000;
+            margin: 5px 0;
+        }
+        .amazon-btn {
+            padding: 10px 20px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            color: #0d2299;
+            font-weight: bold;
+        }
+        .amazon-btn:hover { background-color: #eee; }
+        .search-container {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .search-container input {
+            width: 250px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+        textarea {
+            border-radius: 10px;
+            padding: 10px;
+            border: 1px solid #aaa;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- اختيار اللغة -->
+<label for="123">Arabic</label>
+<input type="radio" id="123" name="omar" value="Arabic" checked onclick="changeLanguage('ar')"><br>
+<label for="321">English</label>
+<input type="radio" id="321" name="omar" value="English" onclick="changeLanguage('en')"><br>
+<label for="312">Farnsawi</label>
+<input type="radio" id="312" name="omar" value="Farnsawi" disabled><br>
+
+<!-- شريط البحث -->
+<div class="search-container">
+    <input type="text" id="searchInput" placeholder="ابحث عن سينسور..." onkeyup="searchProduct()">
+</div>
+
+<!-- login form -->
+<form id="loginForm" onsubmit="return login()">
+    <h1 id="usernameLabel">username:</h1>
+    <input type="text" id="username" placeholder="Enter your name"><br>
+    <h1 id="passwordLabel">password:</h1>
+    <input type="password" id="password" placeholder="Enter your password"><br>
+    <input type="submit" value="login">
+</form>
+
+<h1 id="titleMain">🔥 MY_NAME_IS_OMAR_WEB 🔥</h1>
+<h2 id="sensorList">MY SENSOR LIST 👇</h2>
+
+<a id="amazonLink" href="https://www.amazon.com" title="go to amazon.com">
+    <img src="download.png" alt="Amazon">
+</a>
+
+<!-- المنتجات -->
+<div class="product">
+    <h2>ULTRA SONIC 🔥</h2>
+    <del>11$</del>
+    <sub>🔥6$🔥<sup>99</sup></sub><br>
+    <a href="https://www.amazon.com/s?k=HC-SR04+Ultrasonic+Module">
+        <img src="th.jpg" alt="Ultra Sonic">
+    </a>
+</div>
+
+<div class="product">
+    <h2>FLAME SENSOR 🔥</h2>
+    <del>10$</del>
+    <sub>🔥7$🔥<sup>99</sup></sub><br>
+    <a href="https://www.amazon.com/DIYables-Infrared-Arduino-ESP8266-Raspberry/dp/B0BXKKCXQ1">
+        <img src="th (1).jpg" alt="Flame Sensor">
+    </a>
+</div>
+
+<div class="product">
+    <h2>PIR SENSOR 🔥</h2>
+    <del>15$</del>
+    <sub>🔥9$🔥<sup>99</sup></sub><br>
+    <a href="https://www.amazon.com/WWZMDiB-HC-SR501-Exclusive-Raspberry-Electronic/dp/B0CCF3HYT9">
+        <img src="OIP.jpg" alt="PIR Sensor">
+    </a>
+</div>
+
+<div class="product">
+    <h2>RESULTS SENSOR 🔥</h2>
+    <del>15$</del>
+    <sub>🔥9$🔥<sup>99</sup></sub><br>
+    <a href="https://www.amazon.com/s?k=Photo-Resistor+LDR+Light+Sensor+Module">
+        <img src="619Zg9EnubL._AC_UL320_.jpg" alt="Results Sensor">
+    </a>
+</div>
+
+<div class="product">
+    <h2>INFRARED SENSOR 🔥</h2>
+    <del>3$</del>
+    <sub>🔥2$🔥<sup>31</sup></sub><br>
+    <a href="https://www.amazon.eg/-/en/Arduino-Infrared-Obstacle-Avoidance-Sensor/dp/B091JB52CG">
+        <img src="71w2vZ3apOL._AC_SX425_.jpg">
+    </a>
+</div>
+
+<div class="product">
+    <h2>TEMP SENSOR 🔥</h2>
+    <del>12$</del>
+    <sub>🔥8$🔥<sup>99</sup></sub><br>
+    <a href="https://www.amazon.eg/-/en/%D8%B3%D9%8A%D9%86%D8%B3%D9%88%D8%B1-%D8%B3%D9%86%D8%B3%D9%88%D8%B1-%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9%E2%80%91LM35DZ/dp/B091C8QXGN">
+        <img src="51kOb5jORmL (1).jpg">
+    </a>
+</div>
+
+<button class="amazon-btn" id="amazonBtn" onclick="location.href='https://www.amazon.com'">
+    GO TO amazon.com
+</button>
+
+<h1 id="feedbackTitle">من فضلك اكتب رأيك عن الموقع 👇</h1>
+<textarea id="feedback" cols="40" rows="4" placeholder="اكتب رأيك هنا..."></textarea>
+<h1>🔥🔥 Thank you for using Omar Web 🔥🔥</h1>
+
+<script>
+let loggedIn = false;
+const usernameInput = document.getElementById("username");
+const passwordInput = document.getElementById("password");
+
+usernameInput.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        passwordInput.focus();
+    }
+});
+
+passwordInput.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        login();
+    }
+});
+
+function login() {
+    document.getElementById("loginForm").style.display = "none";
+    loggedIn = true;
+    return false;
+}
+
+function changeLanguage(language) {
+    if(language === 'ar') {
+        document.documentElement.lang = 'ar';
+        document.body.dir = 'rtl';
+        document.getElementById('titleMain').innerText = '🔥 MY_NAME_IS_OMAR_WEB 🔥';
+        document.getElementById('sensorList').innerText = 'MY SENSOR LIST 👇';
+        document.getElementById('feedbackTitle').innerText = 'من فضلك اكتب رأيك عن الموقع 👇';
+        document.getElementById('usernameLabel').innerText = 'اسم المستخدم:';
+        document.getElementById('passwordLabel').innerText = 'كلمة المرور:';
+        document.getElementById('amazonBtn').innerText = 'اذهب إلى Amazon';
+    } else if(language === 'en') {
+        document.documentElement.lang = 'en';
+        document.body.dir = 'ltr';
+        document.getElementById('titleMain').innerText = '🔥 MY_NAME_IS_OMAR_WEB 🔥';
+        document.getElementById('sensorList').innerText = 'MY SENSOR LIST 👇';
+        document.getElementById('feedbackTitle').innerText = 'Please leave your feedback below 👇';
+        document.getElementById('usernameLabel').innerText = 'Username:';
+        document.getElementById('passwordLabel').innerText = 'Password:';
+        document.getElementById('amazonBtn').innerText = 'Go to Amazon';
+    }
+}
+
+function searchProduct() {
+    const searchTerm = document.getElementById("searchInput").value.toLowerCase();
+    const products = document.querySelectorAll(".product");
+    const amazonLink = document.getElementById("amazonLink");
+    const amazonBtn = document.getElementById("amazonBtn");
+
+    // Hide Amazon button and link when searching
+    if (searchTerm) {
+        amazonLink.style.display = 'none';
+        amazonBtn.style.display = 'none';
+    } else {
+        amazonLink.style.display = 'inline-block';
+        amazonBtn.style.display = 'inline-block';
+    }
+
+    // Filter products based on the search term
+    products.forEach(product => {
+        const title = product.querySelector("h2").textContent.toLowerCase();
+        product.style.display = title.includes(searchTerm) ? "inline-block" : "none";
+    });
+}
+
+</script>
+
+</body>
+</html>
